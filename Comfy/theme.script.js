@@ -502,7 +502,7 @@ todo:
 			if (isFirstRender.current) {
 				isFirstRender.current = false;
 				if (!startup) {
-					const parent = document.querySelector("generic-modal [aria-label='Comfy Settings']");
+					const parent = document.querySelector("generic-modal [aria-label='Comfy 设置']");
 					const current = document.getElementById(name);
 					parent.addEventListener("click", event => {
 						if (event.target.closest(".dropdown-wrapper") !== current) {
@@ -817,7 +817,7 @@ todo:
 
 	const Content = () => {
 		const defaultFilter = sessionStorage.getItem("comfy-settings-filter") ? JSON.parse(sessionStorage.getItem("comfy-settings-filter")) : null;
-		const [filter, setFilter] = Spicetify.React.useState(defaultFilter ?? { index: 0, label: "All" });
+		const [filter, setFilter] = Spicetify.React.useState(defaultFilter ?? { index: 0, label: "全部" });
 
 		Spicetify.React.useEffect(() => {
 			if (startup) {
@@ -831,24 +831,24 @@ todo:
 			{ className: "comfy-settings" },
 			Spicetify.React.createElement(Carousel, {
 				chips: [
-					{ label: "All" },
-					{ label: "Settings" },
-					{ label: "Banner Image" },
-					{ label: "Cover Art" },
-					{ label: "Playbar" },
-					{ label: "Tracklist" },
-					{ label: "Interface" },
-					{ label: "Colorscheme" }
+					{ label: "全部" },
+					{ label: "设置" },
+					{ label: "横幅图片" },
+					{ label: "封面图" },
+					{ label: "播放栏" },
+					{ label: "曲目列表" },
+					{ label: "界面" },
+					{ label: "配色方案" }
 				],
 				checked: filter,
 				setChecked: setFilter
 			}),
-			Spicetify.React.createElement(Section, { name: "Colorscheme", filter }, [
+			Spicetify.React.createElement(Section, { name: "配色方案", filter }, [
 				{
 					type: Dropdown,
 					name: "Color-Scheme",
-					title: `Color Scheme`,
-					desc: "For faster loadtimes use cli to change color schemes",
+					title: `配色方案`,
+					desc: "如需更快加载速度，请使用命令行更改配色方案",
 					options: () => {
 						const schemes = Object.keys(getConfig("Color-Schemes"));
 						const decapSchemes = schemes.map(function (x) {
@@ -873,8 +873,8 @@ todo:
 				{
 					type: Dropdown,
 					name: `Scheme-Features`,
-					title: `Additional Features`,
-					description: "Extra tweaks to complete specific color schemes",
+					title: `附加功能`,
+					description: "用于完善特定配色方案的额外调整",
 					options: ["nord", "nord-flat", "kitty"],
 					callback: (name, value, options, defaultVal) => {
 						waitForDeps(
@@ -891,8 +891,8 @@ todo:
 				{
 					type: Dropdown,
 					name: "Flatten-Colors",
-					title: "Flatten Theme Colors",
-					desc: "Sets main color to the same color as sidebar",
+					title: "统一主题颜色",
+					desc: "将主区域颜色设置为与侧边栏相同",
 					defaultVal: "off",
 					options: ["off", "normal", "reverse"],
 					callback: (name, value, options, defaultVal) => {
@@ -910,8 +910,8 @@ todo:
 				{
 					type: Dropdown,
 					name: "Dark-Modals",
-					title: "Modal Colors",
-					desc: "Forces modals to be dark/light, useful for light mode schemes",
+					title: "对话框颜色",
+					desc: "强制对话框使用深色/浅色，适用于浅色配色方案",
 					defaultVal: "light",
 					options: ["light", "dark"],
 					callback: (name, value, options, defaultVal) => {
@@ -949,14 +949,14 @@ todo:
 					}
 				}
 			]),
-			Spicetify.React.createElement(Section, { name: "Interface", filter }, [
+			Spicetify.React.createElement(Section, { name: "界面", filter }, [
 				{
 					type: Input,
 					inputType: "text",
 					name: "App-Title",
-					title: "Application Title",
+					title: "应用标题",
 					defaultVal: Spicetify.AppTitle?.get(),
-					desc: "Change the title of the application, leave blank to reset",
+					desc: "更改应用标题，留空以重置",
 					callback: value => {
 						waitForDeps("Spicetify.Platform.UserAPI", async () => {
 							const productState = Spicetify.Platform.UserAPI._product_state || Spicetify.Platform.UserAPI._product_state_service;
@@ -969,7 +969,7 @@ todo:
 					type: Input,
 					inputType: "number",
 					name: "App-Titlebar-Height",
-					title: "Titlebar Height",
+					title: "标题栏高度",
 					defaultVal: Spicetify.Platform.version >= "1.2.46.462" ? "64" : "40",
 					min: "0",
 					condition: Spicetify.Platform.version >= "1.2.32.997",
@@ -989,22 +989,22 @@ todo:
 					type: Input,
 					inputType: "number",
 					name: "Button-Radius",
-					title: "Button Radius",
+					title: "按钮圆角",
 					defaultVal: "8",
 					min: "0",
 					tippy: Spicetify.React.createElement(
 						Spicetify.React.Fragment,
 						null,
-						Spicetify.React.createElement("h4", null, "Change how circular buttons are:"),
-						Spicetify.React.createElement("li", null, "Comfy default: 8px"),
-						Spicetify.React.createElement("li", null, "Spotify default: 50px")
+						Spicetify.React.createElement("h4", null, "更改按钮的圆角程度："),
+						Spicetify.React.createElement("li", null, "Comfy 默认: 8px"),
+						Spicetify.React.createElement("li", null, "Spotify 默认: 50px")
 					),
 					callback: value => document.documentElement.style.setProperty("--button-radius", value ? value + "px" : "")
 				},
 				{
 					type: SubSection,
 					name: "Topbar-Inside-Titlebar-Snippet",
-					title: "Move Topbar Inside Titlebar",
+					title: "将顶部栏移入标题栏",
 					defaultVal: false,
 					condition: Spicetify.Platform.version <= "1.2.46.462" && !document.querySelector(":root .global-nav"),
 					callback: value => {
@@ -1026,7 +1026,7 @@ todo:
 						{
 							type: Toggle,
 							name: "Collapse-Topbar-Snippet",
-							title: "Collapse List Items",
+							title: "折叠列表项",
 							defaultVal: true
 						}
 					],
@@ -1035,20 +1035,20 @@ todo:
 				{
 					type: Toggle,
 					name: "Remove-DJ-Prompt",
-					title: "Remove your DJ prompt",
-					desc: "Hides the prompt 'Click to start listening' in the library",
+					title: "移除 DJ 提示",
+					desc: "隐藏资料库中的'点击开始收听'提示",
 					defaultVal: true
 				},
 				{
 					type: Toggle,
 					name: "Compact-Context-Menu",
-					title: "Compact Context Menu",
+					title: "紧凑右键菜单",
 					defaultVal: true
 				},
 				{
 					type: SubSection,
 					name: "Custom-Font",
-					title: "Custom Font",
+					title: "自定义字体",
 					defaultVal: false,
 					callback: value => {
 						if (!value) {
@@ -1077,9 +1077,9 @@ todo:
 								}
 							}),
 
-							Spicetify.React.createElement("h4", null, "Usage:"),
-							Spicetify.React.createElement("li", null, "Font Name (if installed)"),
-							Spicetify.React.createElement("li", null, "URL (Google Fonts)")
+							Spicetify.React.createElement("h4", null, "使用方法："),
+							Spicetify.React.createElement("li", null, "字体名称（如果已安装）"),
+							Spicetify.React.createElement("li", null, "URL（Google 字体）")
 						)
 					),
 					items: [
@@ -1087,7 +1087,7 @@ todo:
 							type: Input,
 							inputType: "text",
 							name: "Font",
-							title: "Font",
+							title: "字体",
 							defaultVal: "Placeholder",
 							callback: value => {
 								let fontFamily = value;
@@ -1114,7 +1114,7 @@ todo:
 				{
 					type: SubSection,
 					name: "Home-Header-Snippet",
-					title: "Colorful Home Header",
+					title: "多彩首页标题",
 					defaultVal: true,
 					callback: value => {
 						if (!value) {
@@ -1135,13 +1135,13 @@ todo:
 							inputType: "text",
 							includePicker: true,
 							name: "Home-Header-Color",
-							title: "Custom Color",
+							title: "自定义颜色",
 							defaultVal: "none",
 							tippy: Spicetify.React.createElement(
 								Spicetify.React.Fragment,
 								null,
-								Spicetify.React.createElement("li", null, "name (red, blue, (--var), etc)"),
-								Spicetify.React.createElement("li", null, "hex (#000000)"),
+								Spicetify.React.createElement("li", null, "名称（red、blue、(--var) 等）"),
+								Spicetify.React.createElement("li", null, "十六进制 (#000000)"),
 								Spicetify.React.createElement("li", null, "rgb (0, 0, 0)"),
 								Spicetify.React.createElement("li", null, "rgba (0, 0, 0, 1)")
 							),
@@ -1168,24 +1168,24 @@ todo:
 				{
 					type: Toggle,
 					name: "Horizontal-pageLinks-Snippet",
-					title: "Horizontal Page Links",
+					title: "水平页面链接",
 					defaultVal: false,
 					condition: Spicetify.Platform.version <= "1.2.46.462" && !document.querySelector(":root .global-nav")
 				}
 			]),
-			Spicetify.React.createElement(Section, { name: "Tracklist", filter }, [
+			Spicetify.React.createElement(Section, { name: "曲目列表", filter }, [
 				{
 					type: Toggle,
 					name: "Remove-Tracklist-Index",
-					title: "Remove Tracklist Index",
-					desc: "Hides the numbers / count next to songs",
+					title: "移除曲目编号",
+					desc: "隐藏歌曲旁边的序号",
 					defaultVal: true
 				},
 				{
 					type: Toggle,
 					name: "Remove-Column-Bar-Snippet",
-					title: "Remove Column Bar",
-					desc: "Hides the column bar above tracklist",
+					title: "移除列标题栏",
+					desc: "隐藏曲目列表上方的列标题栏",
 					defaultVal: true,
 					tippy: Spicetify.React.createElement(
 						Spicetify.React.Fragment,
@@ -1211,9 +1211,9 @@ todo:
 				{
 					type: Toggle,
 					name: "Remove-Tracklist-Gradient-Noise",
-					title: "Remove Gradient Noise",
+					title: "移除渐变噪点",
 					defaultVal: false,
-					desc: "Remove the noise from the gradient",
+					desc: "移除渐变中的噪点效果",
 					callback: value => {
 						document.documentElement.style.setProperty("--tracklist-gradient-noise", value ? "none" : "");
 					}
@@ -1222,14 +1222,14 @@ todo:
 					type: Input,
 					inputType: "number",
 					name: "Tracklist-Gradient-Height",
-					title: "Gradient Height",
+					title: "渐变高度",
 					defaultVal: "232",
 					min: "0",
-					desc: "Change the height of the gradient (the transparent part of the tracklist)",
+					desc: "更改渐变高度（曲目列表的透明部分）",
 					tippy: Spicetify.React.createElement(
 						Spicetify.React.Fragment,
 						null,
-						Spicetify.React.createElement("h4", null, "Set to 0 to disable the gradient!")
+						Spicetify.React.createElement("h4", null, "设置为 0 可禁用渐变！")
 					),
 					callback: value => document.documentElement.style.setProperty("--tracklist-gradient-height", value ? value + "px" : "")
 				},
@@ -1237,33 +1237,33 @@ todo:
 					type: Input,
 					inputType: "number",
 					name: "Tracklist-Gradient-Opacity",
-					title: "Gradient Opacity",
+					title: "渐变不透明度",
 					defaultVal: "0.6",
 					min: "0",
 					max: "1",
 					step: "0.1",
-					desc: "Change the opacity of the gradient (0 -> 1)",
+					desc: "更改渐变的不透明度（0 -> 1）",
 					tippy: Spicetify.React.createElement(
 						Spicetify.React.Fragment,
 						null,
-						Spicetify.React.createElement("h4", null, "Set to 0 for no gradient color!")
+						Spicetify.React.createElement("h4", null, "设置为 0 可去除渐变颜色！")
 					),
 					callback: value => document.documentElement.style.setProperty("--tracklist-gradient-opacity", value || "")
 				}
 			]),
-			Spicetify.React.createElement(Section, { name: "Playbar", filter }, [
+			Spicetify.React.createElement(Section, { name: "播放栏", filter }, [
 				{
 					type: Toggle,
 					name: "Custom-Playbar-Snippet",
-					title: "Custom Playbar Layout",
+					title: "自定义播放栏布局",
 					defaultVal: true,
-					desc: "Comfy's out of box playbar design"
+					desc: "Comfy 的开箱即用播放栏设计"
 				},
 				{
 					type: Toggle,
 					name: "Playbar-Above-Right-Panel-Snippet",
-					title: "Above Right Panel",
-					desc: "Moves the playbar above the right panel",
+					title: "置于右侧面板上方",
+					desc: "将播放栏移动到右侧面板上方",
 					defaultVal: false,
 					condition: Spicetify.Platform.version <= "1.2.46.462" && !document.querySelector(":root .global-nav"),
 					callback: value => {
@@ -1308,40 +1308,40 @@ todo:
 				{
 					type: Toggle,
 					name: "Smooth-Progress-Bar-Snippet",
-					title: "Smooth Progress Bar",
-					desc: "Makes the progress bar ease its movement giving the appearance of a smoother transition",
+					title: "平滑进度条",
+					desc: "使进度条运动更加平滑流畅",
 					defaultVal: true
 				},
 				{
 					type: Toggle,
 					name: "Hoverable-Timers-Snippet",
-					title: "Hoverable Playback Timers",
+					title: "可悬停播放计时器",
 					defaultVal: false
 				},
 				{
 					type: Toggle,
 					name: "Remove-Connect-Bar-Snippet",
-					title: "Remove Connect Bar",
+					title: "移除连接栏",
 					defaultVal: false
 				},
 				{
 					type: Toggle,
 					name: "Remove-Progress-Bar-Gradient-Snippet",
-					title: "Remove Progress Bar Gradient",
+					title: "移除进度条渐变",
 					defaultVal: false
 				},
 				{
 					type: Toggle,
 					name: "Remove-Lyrics-Button-Snippet",
-					title: "Remove Lyrics Button",
+					title: "移除歌词按钮",
 					defaultVal: false
 				}
 			]),
-			Spicetify.React.createElement(Section, { name: "Cover Art", filter }, [
+			Spicetify.React.createElement(Section, { name: "封面图", filter }, [
 				{
 					type: SubSection,
 					name: "Custom-Cover-Art-Dimensions",
-					title: "Custom Dimensions",
+					title: "自定义尺寸",
 					defaultVal: false,
 					callback: value => {
 						if (!value) {
@@ -1355,17 +1355,17 @@ todo:
 					tippy: Spicetify.React.createElement(
 						Spicetify.React.Fragment,
 						null,
-						Spicetify.React.createElement("h4", null, "Change the size of the cover art:"),
-						Spicetify.React.createElement("li", null, "Comfy default: (84px, 84px, 8px, 20px)"),
-						Spicetify.React.createElement("li", null, "Spotify default: (56px, 56px, 4px, 0px)"),
-						Spicetify.React.createElement("li", null, "Oblong: (115px, 84px, 15px, 20px)")
+						Spicetify.React.createElement("h4", null, "更改封面图尺寸："),
+						Spicetify.React.createElement("li", null, "Comfy 默认: (84px, 84px, 8px, 20px)"),
+						Spicetify.React.createElement("li", null, "Spotify 默认: (56px, 56px, 4px, 0px)"),
+						Spicetify.React.createElement("li", null, "长方形: (115px, 84px, 15px, 20px)")
 					),
 					items: [
 						{
 							type: Input,
 							inputType: "number",
 							name: "Cover-Art-Width",
-							title: "Width",
+							title: "宽度",
 							defaultVal: "84px",
 							min: "0",
 							callback: value => document.documentElement.style.setProperty("--cover-art-width", value ? value + "px" : "")
@@ -1374,7 +1374,7 @@ todo:
 							type: Input,
 							inputType: "number",
 							name: "Cover-Art-Height",
-							title: "Height",
+							title: "高度",
 							defaultVal: "84px",
 							min: "0",
 							callback: value => document.documentElement.style.setProperty("--cover-art-height", value ? value + "px" : "")
@@ -1383,7 +1383,7 @@ todo:
 							type: Input,
 							inputType: "number",
 							name: "Cover-Art-Radius",
-							title: "Border Radius",
+							title: "圆角半径",
 							defaultVal: "8px",
 							min: "0",
 							callback: value => document.documentElement.style.setProperty("--cover-art-radius", value ? value + "px" : "")
@@ -1392,35 +1392,35 @@ todo:
 							type: Input,
 							inputType: "number",
 							name: "Cover-Art-Left",
-							title: "Left Margin",
+							title: "左边距",
 							defaultVal: "0px",
-							desc: "Change the distance between the cover art and the left of the playbar",
+							desc: "更改封面图与播放栏左侧的距离",
 							callback: value => document.documentElement.style.setProperty("--cover-art-left", value ? value + "px" : "")
 						},
 						{
 							type: Input,
 							inputType: "number",
 							name: "Cover-Art-Bottom",
-							title: "Bottom Margin",
+							title: "下边距",
 							defaultVal: "20px",
 							tippy: Spicetify.React.createElement(
 								Spicetify.React.Fragment,
 								null,
-								Spicetify.React.createElement("li", null, "Comfy default: 20px"),
-								Spicetify.React.createElement("li", null, "Spotify default: 0px")
+								Spicetify.React.createElement("li", null, "Comfy 默认: 20px"),
+								Spicetify.React.createElement("li", null, "Spotify 默认: 0px")
 							),
-							desc: "Change the distance between the cover art and the bottom of the playbar",
+							desc: "更改封面图与播放栏底部的距离",
 							callback: value => document.documentElement.style.setProperty("--cover-art-bottom", value ? value + "px" : "")
 						}
 					]
 				}
 			]),
-			Spicetify.React.createElement(Section, { name: "Banner Image", filter }, [
+			Spicetify.React.createElement(Section, { name: "横幅图片", filter }, [
 				{
 					type: SubSection,
 					name: "Header-Background",
-					title: "Header Background",
-					desc: "Adds a translucent background behind header text and images",
+					title: "标题背景",
+					desc: "在标题文字和图片后面添加半透明背景",
 					defaultVal: false,
 					callback: value => {
 						if (!value) {
@@ -1432,7 +1432,7 @@ todo:
 							type: Input,
 							inputType: "number",
 							name: "Header-Background-Opacity",
-							title: "Opacity",
+							title: "不透明度",
 							defaultVal: "0.6",
 							callback: value => document.documentElement.style.setProperty("--header-opacity", value ? value : "")
 						}
@@ -1442,9 +1442,9 @@ todo:
 				{
 					type: SubSection,
 					name: "Banner-Enabled",
-					title: "Custom Banner Images",
+					title: "自定义横幅图片",
 					defaultVal: true,
-					desc: "(all settings in this category will be ignored if disabled)",
+					desc: "（如果禁用，此类别中的所有设置将被忽略）",
 					items: Object.keys(channels).map(channel => ({
 						type: Toggle,
 						name: channel,
@@ -1462,23 +1462,23 @@ todo:
 				{
 					type: Toggle,
 					name: "Replace-Existing-Banners",
-					title: "Replace Existing Banners",
+					title: "替换现有横幅",
 					defaultVal: false,
-					desc: "Replace any existing banners with our own - e.g artist banners, playlist banners, etc.",
+					desc: "用自定义横幅替换任何现有横幅 - 例如艺人横幅、播放列表横幅等",
 					callback: updateBanner
 				},
 				{
 					type: Toggle,
 					name: "Prefer-Existing-Image",
-					title: "Prefer Existing Image",
+					title: "优先使用现有图片",
 					defaultVal: false,
-					desc: "If available, use existing images instead of the current playing song - e.g playlist image, album art, etc.",
+					desc: "如果可用，使用现有图片而非当前播放歌曲 - 例如播放列表图片、专辑封面等",
 					callback: updateBanner
 				},
 				{
 					type: SubSection,
 					name: "Apple-Music-Gradient-Snippet",
-					title: "Apple Music Gradient",
+					title: "Apple Music 风格渐变",
 					defaultVal: false,
 					callback: value => {
 						if (!value) {
@@ -1492,50 +1492,50 @@ todo:
 					tippy: Spicetify.React.createElement(
 						Spicetify.React.Fragment,
 						null,
-						Spicetify.React.createElement("h4", null, "MacOS Note:"),
-						Spicetify.React.createElement("li", null, "Disable Reduced Motion in System Preferences"),
-						Spicetify.React.createElement("h4", null, "Blur (10x Value):"),
-						Spicetify.React.createElement("li", null, "Recommended: 4px")
+						Spicetify.React.createElement("h4", null, "macOS 注意："),
+						Spicetify.React.createElement("li", null, "在系统偏好设置中禁用减少动画"),
+						Spicetify.React.createElement("h4", null, "模糊（10倍值）："),
+						Spicetify.React.createElement("li", null, "推荐：4px")
 					),
 					items: [
 						{
 							type: Toggle,
 							name: "AM-Gradient-Include-Existing-Snippet",
-							title: "Existing Banners",
+							title: "应用到现有横幅",
 							defaultVal: false,
-							desc: "Apply the gradient to existing banners on the page (e.g. artist banners)",
+							desc: "将渐变应用到页面上的现有横幅（例如艺人横幅）",
 							callback: updateBanner
 						},
 						{
 							type: Input,
 							inputType: "text",
 							name: "Gradient-Noise",
-							title: "Noise URL",
+							title: "噪点图片 URL",
 							defaultVal: "none",
-							desc: "Overlays an image below the blur and over the art, can be used for noise",
+							desc: "在模糊下方和艺术图上方叠加图片，可用于添加噪点效果",
 							callback: value => document.documentElement.style.setProperty("--gradient-background-image", value ? `url('${value}')` : "")
 						},
 						{
 							type: Input,
 							inputType: "text",
 							name: "Gradient-Blend",
-							title: "Blend Mode",
+							title: "混合模式",
 							defaultVal: "luminosity",
-							desc: "'difference' works well with noise",
+							desc: "'difference' 模式与噪点配合效果良好",
 							callback: value => document.documentElement.style.setProperty("--gradient-blend-mode", value || "")
 						},
 						{
 							type: Input,
 							inputType: "number",
 							name: "Gradient-Speed",
-							title: "Speed",
+							title: "速度",
 							defaultVal: "50",
 							min: "0",
 							tippy: Spicetify.React.createElement(
 								Spicetify.React.Fragment,
 								null,
-								Spicetify.React.createElement("h4", null, "Seconds per full rotation (360°):"),
-								Spicetify.React.createElement("li", null, "Comfy default: 50")
+								Spicetify.React.createElement("h4", null, "完整旋转一圈的秒数（360°）："),
+								Spicetify.React.createElement("li", null, "Comfy 默认: 50")
 							),
 							callback: value => document.documentElement.style.setProperty("--gradient-speed", value ? value + "s" : "")
 						},
@@ -1543,14 +1543,14 @@ todo:
 							type: Input,
 							inputType: "number",
 							name: "Gradient-Size",
-							title: "Size",
+							title: "大小",
 							defaultVal: "150",
 							min: "0",
 							tippy: Spicetify.React.createElement(
 								Spicetify.React.Fragment,
 								null,
-								Spicetify.React.createElement("h4", null, "Width of circles in relation to viewport (in %)"),
-								Spicetify.React.createElement("li", null, "Comfy default: 150")
+								Spicetify.React.createElement("h4", null, "圆形相对于视口的宽度（%）"),
+								Spicetify.React.createElement("li", null, "Comfy 默认: 150")
 							),
 							callback: value => document.documentElement.style.setProperty("--gradient-width", value ? value + "%" : "")
 						},
@@ -1558,8 +1558,8 @@ todo:
 							type: Input,
 							inputType: "number",
 							name: "Gradient-Radius",
-							title: "Radius",
-							desc: "Radius of circles (in %)",
+							title: "半径",
+							desc: "圆形半径（%）",
 							defaultVal: "50",
 							min: "0",
 							callback: value => document.documentElement.style.setProperty("--gradient-radius", value ? value + "%" : "")
@@ -1570,7 +1570,7 @@ todo:
 				{
 					type: SubSection,
 					name: "Custom-Image",
-					title: "Custom Image",
+					title: "自定义图片",
 					defaultVal: false,
 					callback: updateBanner,
 					items: [
@@ -1579,15 +1579,15 @@ todo:
 							inputType: "text",
 							name: "Custom-Image-URL",
 							title: "URL",
-							defaultVal: "Paste URL here!",
+							defaultVal: "在此粘贴 URL！",
 							tippy: Spicetify.React.createElement(
 								Spicetify.React.Fragment,
 								null,
-								Spicetify.React.createElement("h4", null, "Network Images:"),
-								Spicetify.React.createElement("li", null, "Enter any raw image url into text box, e.g. 'https://example.com/image.png'"),
-								Spicetify.React.createElement("h4", null, "Local Images:"),
-								Spicetify.React.createElement("li", null, "Place desired image in 'spotify/Apps/xpui/images'"),
-								Spicetify.React.createElement("li", null, "Enter 'images/image.png' into text box")
+								Spicetify.React.createElement("h4", null, "网络图片："),
+								Spicetify.React.createElement("li", null, "在文本框中输入任何原始图片 URL，例如 'https://example.com/image.png'"),
+								Spicetify.React.createElement("h4", null, "本地图片："),
+								Spicetify.React.createElement("li", null, "将所需图片放入 'spotify/Apps/xpui/images'"),
+								Spicetify.React.createElement("li", null, "在文本框中输入 'images/image.png'")
 							),
 							callback: updateBanner
 						}
@@ -1597,25 +1597,25 @@ todo:
 					type: Input,
 					inputType: "number",
 					name: "Image-Blur",
-					title: "Image Blur",
+					title: "图片模糊",
 					defaultVal: "4",
 					min: "0",
 					tippy: Spicetify.React.createElement(
 						Spicetify.React.Fragment,
 						null,
-						Spicetify.React.createElement("h4", null, "Amount of banner blur in pixels:"),
-						Spicetify.React.createElement("li", null, "Comfy default: 4px")
+						Spicetify.React.createElement("h4", null, "横幅模糊量（像素）："),
+						Spicetify.React.createElement("li", null, "Comfy 默认: 4px")
 					),
 					callback: value => document.documentElement.style.setProperty("--image-blur", value ? value + "px" : "")
 				}
 			]),
-			Spicetify.React.createElement(Section, { name: "Settings", filter }, [
+			Spicetify.React.createElement(Section, { name: "设置", filter }, [
 				{
 					type: Toggle,
 					name: "Version-Analytics",
-					title: "Send Version Analytics",
+					title: "发送版本分析数据",
 					defaultVal: false,
-					desc: "Help us improve by sharing your Spotify version anonymously",
+					desc: "通过匿名分享您的 Spotify 版本帮助我们改进",
 					callback: async value => {
 						waitForDeps("Spicetify.Platform.UserAPI", async () => {
 							const endpoint = value ? "collect" : "purge";
@@ -1645,19 +1645,19 @@ todo:
 						{
 							type: Button,
 							name: "Import",
-							title: "Import",
+							title: "导入",
 							callback: async (state, setState) => {
 								const paste = await Spicetify.Platform.ClipboardAPI.paste();
 								try {
 									JSON.parse(paste);
-									setState("Success!");
+									setState("成功！");
 
 									new Promise(resolve => setTimeout(resolve, 500)).then(() => {
 										localStorage.setItem("comfy:config", paste);
 										location.reload();
 									});
 								} catch (e) {
-									setState("Invalid!");
+									setState("无效！");
 									new Promise(resolve => setTimeout(resolve, 2000)).then(() => {
 										setState(state);
 									});
@@ -1667,10 +1667,10 @@ todo:
 						{
 							type: Button,
 							name: "Export",
-							title: "Export",
+							title: "导出",
 							callback: (state, setState) => {
 								Spicetify.Platform.ClipboardAPI.copy(localStorage.getItem("comfy:config"));
-								setState("Copied!");
+								setState("已复制！");
 
 								new Promise(resolve => setTimeout(resolve, 2000)).then(() => {
 									setState(state);
@@ -1680,7 +1680,7 @@ todo:
 						{
 							type: Button,
 							name: "Reset",
-							title: "Reset",
+							title: "重置",
 							callback: () => {
 								const settings = document.querySelector(".GenericModal__overlay:has(.comfy-settings)");
 								Spicetify.ReactDOM.render(
@@ -1688,10 +1688,10 @@ todo:
 										Spicetify.ReactComponent.RemoteConfigProvider,
 										{ configuration: Spicetify.Platform.RemoteConfiguration },
 										Spicetify.React.createElement(Dialog, {
-											titleText: "Are you sure?",
-											descriptionText: "This will reset all settings to default!",
-											cancelText: "Cancel",
-											confirmText: "Reset",
+											titleText: "确定要重置吗？",
+											descriptionText: "这将把所有设置恢复为默认值！",
+											cancelText: "取消",
+											confirmText: "重置",
 											onOpen: () => {
 												settings.style.zIndex = 0;
 											},
@@ -1743,7 +1743,7 @@ todo:
 	// Settings Button + Modal
 	waitForDeps("Spicetify.Topbar.Button", () => {
 		new Spicetify.Topbar.Button(
-			"Comfy Settings",
+			"Comfy 设置",
 			`<svg viewBox="0 0 262.394 262.394" style="width: 16px; height: 16px; fill: currentcolor"><path d="M245.63,103.39h-9.91c-2.486-9.371-6.197-18.242-10.955-26.432l7.015-7.015c6.546-6.546,6.546-17.159,0-23.705 l-15.621-15.621c-6.546-6.546-17.159-6.546-23.705,0l-7.015,7.015c-8.19-4.758-17.061-8.468-26.432-10.955v-9.914 C159.007,7.505,151.502,0,142.244,0h-22.091c-9.258,0-16.763,7.505-16.763,16.763v9.914c-9.37,2.486-18.242,6.197-26.431,10.954 l-7.016-7.015c-6.546-6.546-17.159-6.546-23.705,0.001L30.618,46.238c-6.546,6.546-6.546,17.159,0,23.705l7.014,7.014 c-4.758,8.19-8.469,17.062-10.955,26.433h-9.914c-9.257,0-16.762,7.505-16.762,16.763v22.09c0,9.258,7.505,16.763,16.762,16.763 h9.914c2.487,9.371,6.198,18.243,10.956,26.433l-7.015,7.015c-6.546,6.546-6.546,17.159,0,23.705l15.621,15.621 c6.546,6.546,17.159,6.546,23.705,0l7.016-7.016c8.189,4.758,17.061,8.469,26.431,10.955v9.913c0,9.258,7.505,16.763,16.763,16.763 h22.091c9.258,0,16.763-7.505,16.763-16.763v-9.913c9.371-2.487,18.242-6.198,26.432-10.956l7.016,7.017 c6.546,6.546,17.159,6.546,23.705,0l15.621-15.621c3.145-3.144,4.91-7.407,4.91-11.853s-1.766-8.709-4.91-11.853l-7.016-7.016 c4.758-8.189,8.468-17.062,10.955-26.432h9.91c9.258,0,16.763-7.505,16.763-16.763v-22.09 C262.393,110.895,254.888,103.39,245.63,103.39z M131.198,191.194c-33.083,0-59.998-26.915-59.998-59.997 c0-33.083,26.915-59.998,59.998-59.998s59.998,26.915,59.998,59.998C191.196,164.279,164.281,191.194,131.198,191.194z"/><path d="M131.198,101.199c-16.541,0-29.998,13.457-29.998,29.998c0,16.54,13.457,29.997,29.998,29.997s29.998-13.457,29.998-29.997 C161.196,114.656,147.739,101.199,131.198,101.199z"/></svg>`,
 			() => {
 				// reset startup preventions
@@ -1754,7 +1754,7 @@ todo:
 				document.getElementById("main").classList.add("Settings-Open");
 
 				Spicetify.PopupModal.display({
-					title: "Comfy Settings",
+					title: "Comfy 设置",
 					content: Spicetify.React.createElement(Content),
 					isLarge: true
 				});
@@ -1776,13 +1776,13 @@ todo:
 				const container = document.createElement("div");
 				const socialButtons = [
 					Spicetify.React.createElement(headerButton, {
-						label: "Join our Discord!",
+						label: "加入我们的 Discord！",
 						link: "https://discord.gg/rtBQX5D3bD",
 						svg: `<g xmlns="http://www.w3.org/2000/svg"><path d="M216.856339,16.5966031 C200.285002,8.84328665 182.566144,3.2084988 164.041564,0 C161.766523,4.11318106 159.108624,9.64549908 157.276099,14.0464379 C137.583995,11.0849896 118.072967,11.0849896 98.7430163,14.0464379 C96.9108417,9.64549908 94.1925838,4.11318106 91.8971895,0 C73.3526068,3.2084988 55.6133949,8.86399117 39.0420583,16.6376612 C5.61752293,67.146514 -3.4433191,116.400813 1.08711069,164.955721 C23.2560196,181.510915 44.7403634,191.567697 65.8621325,198.148576 C71.0772151,190.971126 75.7283628,183.341335 79.7352139,175.300261 C72.104019,172.400575 64.7949724,168.822202 57.8887866,164.667963 C59.7209612,163.310589 61.5131304,161.891452 63.2445898,160.431257 C105.36741,180.133187 151.134928,180.133187 192.754523,160.431257 C194.506336,161.891452 196.298154,163.310589 198.110326,164.667963 C191.183787,168.842556 183.854737,172.420929 176.223542,175.320965 C180.230393,183.341335 184.861538,190.991831 190.096624,198.16893 C211.238746,191.588051 232.743023,181.531619 254.911949,164.955721 C260.227747,108.668201 245.831087,59.8662432 216.856339,16.5966031 Z M85.4738752,135.09489 C72.8290281,135.09489 62.4592217,123.290155 62.4592217,108.914901 C62.4592217,94.5396472 72.607595,82.7145587 85.4738752,82.7145587 C98.3405064,82.7145587 108.709962,94.5189427 108.488529,108.914901 C108.508531,123.290155 98.3405064,135.09489 85.4738752,135.09489 Z M170.525237,135.09489 C157.88039,135.09489 147.510584,123.290155 147.510584,108.914901 C147.510584,94.5396472 157.658606,82.7145587 170.525237,82.7145587 C183.391518,82.7145587 193.761324,94.5189427 193.539891,108.914901 C193.539891,123.290155 183.391518,135.09489 170.525237,135.09489 Z" fill="currentColor" fill-rule="nonzero"></path></g>`,
 						viewBox: "0 -28.5 256 256"
 					}),
 					Spicetify.React.createElement(headerButton, {
-						label: "Visit our GitHub org!",
+						label: "访问我们的 GitHub 组织！",
 						link: "https://github.com/Comfy-Themes",
 						svg: `<path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>`,
 						viewBox: "0 0 16 16"
